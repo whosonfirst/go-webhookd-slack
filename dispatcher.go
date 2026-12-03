@@ -14,13 +14,7 @@ import (
 )
 
 func init() {
-
-	ctx := context.Background()
-	err := dispatcher.RegisterDispatcher(ctx, "slack", NewSlackDispatcher)
-
-	if err != nil {
-		panic(err)
-	}
+	dispatcher.MustRegisterDispatcher(context.Background(), "slack", NewSlackDispatcher)
 }
 
 // For backwards compatibility

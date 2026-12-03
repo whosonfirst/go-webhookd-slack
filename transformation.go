@@ -13,13 +13,7 @@ import (
 )
 
 func init() {
-
-	ctx := context.Background()
-	err := transformation.RegisterTransformation(ctx, "slacktext", NewSlackTextTransformation)
-
-	if err != nil {
-		panic(err)
-	}
+	transformation.MustRegisterTransformation(context.Background(), "slacktext", NewSlackTextTransformation)
 }
 
 type SlackTextTransformation struct {

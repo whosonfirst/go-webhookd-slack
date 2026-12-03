@@ -13,13 +13,7 @@ import (
 )
 
 func init() {
-
-	ctx := context.Background()
-	err := receiver.RegisterReceiver(ctx, "slack", NewSlackReceiver)
-
-	if err != nil {
-		panic(err)
-	}
+	receiver.MustRegisterReceiver(context.Background(), "slack", NewSlackReceiver)
 }
 
 type SlackReceiver struct {
